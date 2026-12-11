@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="قالب صفحة هبوط عصري ومتجاوب لعرض خدمتك أو منتجك بشكل احترافي." />
+  <title>اسم المشروع | حلول رقمية عصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       ألوان القالب - غيّرها من هنا فقط
+       ========================================= */
+    :root {
+      --primary: #7c5cff;
+      --primary-2: #5b3df5;
+      --accent: #00e0ff;
+      --accent-2: #ff4ecd;
+      --bg: #070b16;
+      --bg-2: #0b1122;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f1f5ff;
+      --text-muted: #9aa7c7;
+      --radius: 20px;
+      --glow: 0 0 40px rgba(124, 92, 255, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* شبكة خفيفة في الخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at top, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at top, #000 20%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, header, footer { position: relative; z-index: 1; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 96px 0; position: relative; }
+
+    a { color: inherit; }
+
+    /* ---------- الأزرار ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 30px -8px rgba(124, 92, 255, 0.7);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 38px -8px rgba(255, 78, 205, 0.55);
+    }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* ---------- عناوين الأقسام ---------- */
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .pill {
+      display: inline-block;
+      background: rgba(124, 92, 255, 0.14);
+      color: #c4b5ff;
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 16px; }
+    .grad {
+      background: linear-gradient(135deg, var(--accent), var(--primary) 55%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* ---------- الهيدر ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 22, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; gap: 16px; }
+    .logo { font-size: 24px; font-weight: 900; text-decoration: none; letter-spacing: -0.3px; }
+    .nav-links { display: flex; list-style: none; gap: 30px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav .btn { padding: 10px 22px; }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* ---------- الهيرو ---------- */
+    .hero { padding: 96px 0 88px; overflow: hidden; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--primary); top: -120px; right: -80px; }
+    .orb-2 { width: 360px; height: 360px; background: var(--accent); top: 120px; left: -120px; opacity: 0.32; }
+    .orb-3 { width: 300px; height: 300px; background: var(--accent-2); bottom: -140px; right: 30%; opacity: 0.25; }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero h1 { font-size: 52px; font-weight: 900; line-height: 1.25; margin-bottom: 20px; }
+    .hero p.lead { font-size: 18px; color: var(--text-muted); margin-bottom: 34px; max-width: 540px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-trust {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hero-trust span::before { content: "✓"; color: var(--accent); margin-left: 6px; font-weight: 900; }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.7), var(--glow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .glass-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .glass-head h3 { font-size: 18px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; display: block; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+    .metric-row:last-of-type { margin-bottom: 0; }
+    .metric-row strong {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-top: 18px; overflow: hidden; }
+    .bar b { display: block; height: 100%; width: 92%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent-2)); }
+
+    /* حركة دخول بسيطة للهيرو فقط */
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .hero-grid > div:first-child { animation: rise 0.8s ease both; }
+    .hero-grid > .glass-card { animation: rise 0.8s 0.15s ease both, floaty 6s 1s ease-in-out infinite; }
+
+    /* ---------- الإحصائيات ---------- */
+    .stats { padding: 0; margin-top: -10px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      overflow: hidden;
+    }
+    .stat { padding: 30px 12px; border-left: 1px solid var(--border); }
+    .stat:last-child { border-left: 0; }
+    .stat h3 { font-size: 34px; font-weight: 900; }
+    .stat p { color: var(--text-muted); font-size: 14px; font-weight: 600; }
+
+    /* ---------- الكروت ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent-2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      background: var(--surface-strong);
+      border-color: rgba(124, 92, 255, 0.55);
+      box-shadow: 0 24px 50px -18px rgba(124, 92, 255, 0.45);
+    }
+    .card:hover::after { opacity: 1; }
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(124,92,255,0.28), rgba(0,224,255,0.18));
+      border: 1px solid rgba(124, 92, 255, 0.4);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .card h3 { font-size: 20px; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 15px; }
+
+    .alt-bg { background: linear-gradient(180deg, transparent, var(--bg-2) 18%, var(--bg-2) 82%, transparent); }
+
+    /* ---------- الباقات ---------- */
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px 30px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .price-card:hover { transform: translateY(-8px); }
+    .price-card h3 { font-size: 20px; }
+    .price-card.featured {
+      background: linear-gradient(160deg, rgba(124,92,255,0.22), rgba(255,78,205,0.08));
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 30px 70px -20px rgba(124, 92, 255, 0.55);
+      transform: translateY(-14px);
+    }
+    .price-card.featured:hover { transform: translateY(-22px); }
+    .tag {
+      position: absolute;
+      top: -14px;
+      right: 50%;
+      transform: translateX(50%);
+      white-space: nowrap;
+      background: linear-gradient(135deg, var(--primary), var(--accent-2));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px -6px rgba(255, 78, 205, 0.6);
+    }
+    .price { font-size: 46px; font-weight: 900; margin: 14px 0 4px; line-height: 1.2; }
+    .price span { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+    .price-list { list-style: none; margin: 20px 0 30px; flex-grow: 1; }
+    .price-list li {
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+      color: #cdd6f0;
+    }
+    .price-list li:last-child { border-bottom: 0; }
+    .price-list li::before { content: "✓"; color: var(--accent); font-weight: 900; margin-left: 10px; }
+    .price-card .btn { width: 100%; }
+
+    /* ---------- الأسئلة الشائعة ---------- */
+    .faq-box { max-width: 800px; margin: 0 auto; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .faq-item.open { border-color: rgba(124, 92, 255, 0.6); }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: 20px 24px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-q .sign {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(124, 92, 255, 0.2);
+      color: #c4b5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .faq-a { display: none; padding: 0 24px 22px; color: var(--text-muted); font-size: 15px; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ---------- التواصل ---------- */
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 48px;
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,0.7), 0 0 60px rgba(124,92,255,0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .contact-card h2 { font-size: 32px; font-weight: 900; margin-bottom: 12px; line-height: 1.4; }
+    .contact-card .muted { color: var(--text-muted); margin-bottom: 20px; }
+    .contact-points { color: #cdd6f0; font-size: 15px; font-weight: 600; line-height: 2.1; }
+    .contact-points div::before { content: "✓"; color: var(--accent); margin-left: 8px; font-weight: 900; }
+
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: rgba(7, 11, 22, 0.6);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field select option { background: #0b1122; color: #fff; }
+    .field textarea { resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #66749a; }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.2);
+    }
+
+    /* ---------- الفوتر ---------- */
+    footer {
+      background: #05080f;
+      color: var(--text-muted);
+      padding: 36px 0;
+      text-align: center;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------- التجاوب ---------- */
+    @media (max-width: 960px) {
+      section { padding: 76px 0; }
+      .hero-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-left: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-8px); }
+      .contact-card { padding: 34px 26px; }
+    }
+    @media (max-width: 680px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .section-head h2 { font-size: 28px; }
+      .hero h1 { font-size: 31px; }
+      .hero p.lead { font-size: 16px; }
+      .menu-toggle { display: block; }
+      .nav .btn { display: none; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        right: 0;
+        left: 0;
+        background: rgba(7, 11, 22, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 22px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+      }
+      .nav-links.active { display: flex; }
+    }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">اسم<span class="grad">المشروع</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#steps">الخطوات</a></li>
+        <li><a href="#pricing">الباقات</a></li>
+        <li><a href="#faq">الأسئلة</a></li>
+        <li><a href="#contact">اطلب الآن</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary">ابدأ الآن</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">✦ تصميم عصري يركّز على النتائج</span>
+          <h1>صفحة هبوط تحوّل الزوار إلى <span class="grad">عملاء حقيقيين</span></h1>
+          <p class="lead">واجهة قوية وسريعة مصممة لعرض خدمتك أو منتجك بشكل احترافي وتوجيه العملاء للتواصل والطلب بسهولة.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">اطلب صفحتك الآن</a>
+            <a href="#features" class="btn btn-outline">استعرض المميزات</a>
+          </div>
+          <div class="hero-trust">
+            <span>تسليم سريع</span>
+            <span>تعديلات مجانية</span>
+            <span>ملفات كاملة</span>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="glass-head">
+            <h3>معايير الأداء والتجربة</h3>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="metric-row"><span>سرعة الاستجابة والتحميل</span><strong>فورية</strong></div>
+          <div class="metric-row"><span>التوافق مع الموبايل والكمبيوتر</span><strong>100%</strong></div>
+          <div class="metric-row"><span>سهولة التخصيص والتعديل</span><strong>مرنة جداً</strong></div>
+          <div class="bar"><b></b></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><h3 class="grad">+180</h3><p>واجهة وصفحة منفّذة</p></div>
+          <div class="stat"><h3 class="grad">24–48h</h3><p>سرعة إنجاز وتسليم</p></div>
+          <div class="stat"><h3 class="grad">2</h3><p>تعديلات مجانية للتفاصيل</p></div>
+          <div class="stat"><h3 class="grad">100%</h3><p>ملفات كاملة بيد العميل</p></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">لماذا هذا القالب؟</span>
+          <h2>تصميم حديث <span class="grad">يخدم هدفك التجاري</span></h2>
+          <p>كل قسم مبني ليشرح العرض ببساطة ويقود الزائر لخطوة واضحة دون تشتيت.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">✦</div>
+            <h3>هوية بصرية عصرية</h3>
+            <p>تدرجات نيون وتباين مدروس يبرز العناوين والأزرار ويمنح مشروعك مظهراً حديثاً وقوياً.</p>
+          </div>
+          <div class="card">
+            <div class="icon">⚡</div>
+            <h3>خفة وسرعة في الفتح</h3>
+            <p>كود مرتب وخفيف يفتح بسرعة حتى على اتصالات الإنترنت المتوسطة.</p>
+          </div>
+          <div class="card">
+            <div class="icon">❖</div>
+            <h3>تخصيص سريع لأي نشاط</h3>
+            <p>يمكن تكييف الألوان والنصوص والأقسام لتناسب خدمة أو منتج أو حملة إعلانية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">آلية العمل</span>
+          <h2>خطوات واضحة <span class="grad">من الفكرة للتسليم</span></h2>
+          <p>تنفيذ منظم يوفر وقتك ويضمن خروج الصفحة بالشكل المطلوب.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">01</div>
+            <h3>تحديد الفكرة والهدف</h3>
+            <p>نحدد طبيعة العرض، الألوان المناسبة لهويتك، والرسالة الأساسية للصفحة.</p>
+          </div>
+          <div class="card">
+            <div class="icon">02</div>
+            <h3>البناء والمراجعة</h3>
+            <p>ننفّذ الصفحة ونراجع التفاصيل مع إتاحة تعديلين مجانيين للوصول للشكل الأنسب.</p>
+          </div>
+          <div class="card">
+            <div class="icon">03</div>
+            <h3>تسليم الملفات جاهزة</h3>
+            <p>تستلم ملفات الصفحة كاملة ومنظّمة وجاهزة للرفع أو التعديل في أي وقت.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">الباقات</span>
+          <h2>باقات مرنة <span class="grad">تناسب مختلف الاحتياجات</span></h2>
+          <p>اختر الباقة الأنسب لحجم مشروعك وسرعة التنفيذ المطلوبة.</p>
+        </div>
+        <div class="grid-3">
+          <div class="price-card">
+            <h3>الباقة الأساسية</h3>
+            <div class="price">$15 <span>/ تسليم لمرة واحدة</span></div>
+            <ul class="price-list">
+              <li>صفحة هبوط متجاوبة بالكامل</li>
+              <li>تخصيص الألوان والنصوص الأساسية</li>
+              <li>تعديلان مجانيان</li>
+              <li>تسليم ملفات المشروع كاملة</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" data-plan="الباقة الأساسية">اختر الأساسية</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="tag">⭐ الأكثر اختياراً</span>
+            <h3>الباقة الاحترافية</h3>
+            <div class="price">$30 <span>/ تسليم لمرة واحدة</span></div>
+            <ul class="price-list">
+              <li>كل مميزات الباقة الأساسية</li>
+              <li>توزيع أقسام مخصص حسب العرض</li>
+              <li>ربط نموذج الطلب بالواتساب</li>
+              <li>تحسين تجربة التصفح والسرعة</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" data-plan="الباقة الاحترافية">اختر الاحترافية</a>
+          </div>
+
+          <div class="price-card">
+            <h3>الباقة المتكاملة</h3>
+            <div class="price">$50 <span>/ تسليم لمرة واحدة</span></div>
+            <ul class="price-list">
+              <li>كل مميزات الباقة الاحترافية</li>
+              <li>أقسام إضافية وعناصر تفاعلية</li>
+              <li>تهيئة أولية لعناصر SEO الأساسية</li>
+              <li>أولوية في التنفيذ والتعديلات</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" data-plan="الباقة المتكاملة">اختر المتكاملة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">الأسئلة الشائعة</span>
+          <h2>إجابات سريعة <span class="grad">قبل البدء</span></h2>
+        </div>
+        <div class="faq-box">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" aria-expanded="true">هل تناسب الصفحة الهواتف الذكية؟ <span class="sign">−</span></button>
+            <div class="faq-a">نعم، التصميم متجاوب ويعمل بسلاسة على الموبايل والتابلت وأجهزة الكمبيوتر.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">هل يمكن تعديل النصوص والألوان لاحقاً؟ <span class="sign">+</span></button>
+            <div class="faq-a">نعم، الكود مرتب وواضح بحيث يسهل تعديل الألوان والنصوص والروابط بسهولة.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">ماذا أستلم عند انتهاء الطلب؟ <span class="sign">+</span></button>
+            <div class="faq-a">تستلم ملفات الصفحة منظّمة بالكامل وجاهزة للنشر أو التعديل دون أي قيود.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="pill">ابدأ الآن</span>
+            <h2>جاهز لتنفيذ <span class="grad">صفحتك؟</span></h2>
+            <p class="muted">اكتب تفاصيل طلبك وسنتواصل معك لتوضيح الخطوات والبدء فوراً.</p>
+            <div class="contact-points">
+              <div>تسليم منظّم ومرتب</div>
+              <div>وضوح كامل في التفاصيل والمواعيد</div>
+              <div>رد سريع على واتساب</div>
+            </div>
+          </div>
+          <form id="orderForm">
+            <div class="field">
+              <label for="nameInput">الاسم</label>
+              <input type="text" id="nameInput" placeholder="اكتب اسمك" required />
+            </div>
+            <div class="field">
+              <label for="planInput">الباقة</label>
+              <select id="planInput">
+                <option value="الباقة الأساسية">الباقة الأساسية</option>
+                <option value="الباقة الاحترافية" selected>الباقة الاحترافية</option>
+                <option value="الباقة المتكاملة">الباقة المتكاملة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msgInput">تفاصيل المشروع</label>
+              <textarea id="msgInput" rows="4" placeholder="اكتب نبذة مختصرة عن مشروعك..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">إرسال عبر واتساب</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 اسم المشروع — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script>
+    // قائمة الموبايل
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // الأسئلة الشائعة
+    document.querySelectorAll('.faq-q').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.parentElement;
+        var open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.querySelector('.sign').textContent = open ? '−' : '+';
+      });
+    });
+
+    // اختيار الباقة من كروت الأسعار يحدد الخيار في النموذج
+    document.querySelectorAll('[data-plan]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        document.getElementById('planInput').value = el.getAttribute('data-plan');
+      });
+    });
+
+    // إرسال الطلب عبر واتساب
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var phone = "201000000000"; // استبدله برقم الواتساب بصيغة دولية بدون +
+      var name = document.getElementById('nameInput').value.trim();
+      var plan = document.getElementById('planInput').value;
+      var msg = document.getElementById('msgInput').value.trim();
+      var text = "مرحباً، أود طلب صفحة هبوط:\n• الاسم: " + name + "\n• الباقة: " + plan + "\n• التفاصيل: " + msg;
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), '_blank');
+    });
+  </script>
+</body>
+</html>
